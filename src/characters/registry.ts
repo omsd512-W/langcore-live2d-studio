@@ -136,10 +136,18 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
   };
 }
 
-const rawPackModules = import.meta.glob('./*/pack.json', {
-  eager: true,
-  import: 'default',
-});
+// The embedded host supplies a separate JSON document. No character data enters the code bundle.
+async function loadEmbeddedPack(): Promise<unknown> {
+  const response = await fetch('./character/pack.json', {
+    credentials: 'same-origin', redirect: 'error', cache: 'no-store',
+  });
+  if (!response.ok) throw new Error('Character pack unavailable');
+  return response.json();
+}
+
+const rawPackModules = import.meta.env.MODE === 'embedded'
+  ? { './character/pack.json': await loadEmbeddedPack() }
+  : import.meta.glob('./*/pack.json', { eager: true, import: 'default' });
 
 const parsedPacks: CharacterPack[] = Object.entries(rawPackModules)
   .map(([path, mod]) => parseCharacterPack(mod, path))

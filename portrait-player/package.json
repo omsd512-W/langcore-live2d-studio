@@ -1,0 +1,12 @@
+{
+  "name": "portrait-player",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "vite": "7.3.7",
+    "esbuild": "0.28.2",
+    "rollup": "4.59.0",
+    "banana-live2d-player": "0.18.0"
+  }
+}

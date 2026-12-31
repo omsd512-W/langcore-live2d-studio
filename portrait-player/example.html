@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Portrait Player</title>
+<canvas width="480" height="560"></canvas>
+<script type="module">
+  const {worker, model} = Object.fromEntries(new URLSearchParams(location.search))
+  // Supply a local worker file name and a local model path.
+  if (!/^portrait-[\w-]+\.js$/.test(worker) || !/^\/[\w./-]+\.json$/.test(model)) throw Error('Use ?worker=portrait-HASH.js&model=/path/model.json')
+  const stage = new Worker('./dist/' + worker, {type: 'module'})
+  const canvas = document.querySelector('canvas').transferControlToOffscreen()
+  stage.onmessage = ({data}) => {
+    if (data.type === 'error') throw Error('Player failed')
+    if (data.type === 'ready' || data.type === 'drawn') requestAnimationFrame(now =>
+      stage.postMessage({type:'frame', mode:'demo', width:480, height:560, dpr:devicePixelRatio, now}))
+  }
+  stage.postMessage({type:'init', model, canvas, view:{zoom:2.86,panX:0,panY:-1.34}}, [canvas])
+</script>

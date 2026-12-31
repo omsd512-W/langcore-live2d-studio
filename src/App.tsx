@@ -181,7 +181,6 @@ import { StudioQuickActions } from './components/StudioQuickActions';
 import { isSliderKeyboardKey } from './components/sliderCoalescer';
 const loadStudioTools = () => import('./components/StudioTools');
 const LazyQQGroupDialog = lazy(() => loadStudioTools().then((m) => ({ default: m.QQGroupDialog })));
-const LazySourceNotice = lazy(() => loadStudioTools().then((m) => ({ default: m.SourceNotice })));
 const LazyStudioTools = lazy(() => loadStudioTools().then((m) => ({ default: m.StudioTools })));
 const LazyShareFallback = lazy(() => loadStudioTools().then((m) => ({ default: m.ShareFallback })));
 import { TourInvite, TOUR_DONE_KEY } from './components/StudioTourInvite';
@@ -593,9 +592,6 @@ export function App() {
   const extras = useStudioExtras(locale);
   const initialQueryRef = useLazyRef(parseInitialQuery);
   const isObsMode = initialQueryRef.current.obsMode;
-  const [sourceOpen, setSourceOpen] = useState(() =>
-    Boolean(import.meta.env.VITE_SOURCE_ZIP) && new URLSearchParams(window.location.search).get('download') === 'source'
-  );
   const [groupOpen, setGroupOpen] = useState(false);
   const handleOpenGroup = useCallback(() => setGroupOpen(true), []);
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -5567,7 +5563,6 @@ export function App() {
   const desktopChromeOff = chromeHidden || (holoCardOpen && holoCardSettings.immersive);
   const mobileChromeOff = chromeHidden || mobileFeedback;
   const canGiveFeedback = !miniStageOpen && !petStatus.open && !holoCardOpen;
-  const handleSourceOpen = useCallback(() => setSourceOpen(true), []);
   const handleTogglePetClick = useCallback(() => {
     void handleTogglePet();
   }, [handleTogglePet]);
@@ -5581,7 +5576,6 @@ export function App() {
   const quickActions = useMemo(
     () => (
       <StudioQuickActions
-        onSource={handleSourceOpen}
         onSearch={handleOpenCommandPalette}
         onOpenGroup={handleOpenGroup}
         onFeedback={handleFeedbackAction}
@@ -5594,7 +5588,6 @@ export function App() {
       handleFeedbackAction,
       handleOpenCommandPalette,
       handleOpenGroup,
-      handleSourceOpen,
       locale,
       regionFeedbackCount,
       regionFeedbackOpen,
@@ -6646,11 +6639,6 @@ export function App() {
       {groupOpen && !isObsMode && (
         <Suspense fallback={null}>
           <LazyQQGroupDialog onClose={() => setGroupOpen(false)} />
-        </Suspense>
-      )}
-      {sourceOpen && !isObsMode && (
-        <Suspense fallback={null}>
-          <LazySourceNotice onClose={() => setSourceOpen(false)} />
         </Suspense>
       )}
       {toolsOpen && !isObsMode && (

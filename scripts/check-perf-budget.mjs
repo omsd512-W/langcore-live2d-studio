@@ -184,7 +184,7 @@ export function evaluatePerfBudget(rootDir, config = DEFAULT_PERF_BUDGET_CONFIG)
       if (assetBaseRel.startsWith('characters/') && !hasPublicCharacters) {
         skippedPacks.push(id);
         notes.push(
-          `Skipped pack "${id}" (${rigRelPath}): public/characters/ is absent (single-character source ZIP mode)`
+          `Skipped pack "${id}" (${rigRelPath}): public/characters/ is absent (single-character build mode)`
         );
         continue;
       }
@@ -364,7 +364,7 @@ export function evaluatePerfBudget(rootDir, config = DEFAULT_PERF_BUDGET_CONFIG)
   }
 
   if (!hasPublicCharacters && skippedPacks.length === 0) {
-    notes.push('Single-character source ZIP mode detected (public/characters/ absent)');
+    notes.push('Single-character build mode detected (public/characters/ absent)');
   }
 
   return {

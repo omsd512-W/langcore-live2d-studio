@@ -88,7 +88,6 @@ test('pr-check classifier skips only pure docs/meta files and keeps runtime/test
   assert.deepEqual(pureDocs.outputs, { docs_only: 'true', needs_python: 'false' });
 
   for (const requiredFile of [
-    'docs/SOURCE_ZIP.txt',
     'docs/ASSETS_LICENSE.md',
     'docs/qq-group.png',
     'docs/nano-banana.svg',
@@ -157,7 +156,7 @@ test('workflows preserve required concurrency, job name, and deploy runtime asse
   assert.match(deploy, /ELECTRON_SKIP_BINARY_DOWNLOAD:\s*'1'/);
   assert.match(deploy, /release:\s*\n\s*types:\s*\[published\]/);
   assert.match(deploy, /workflow_dispatch:/);
-  for (const bundled of ['docs/SOURCE_ZIP.txt', 'docs/ASSETS_LICENSE.md', 'docs/workshop', 'docs/qq-group.png', 'docs/nano-banana.svg', "'tests/**'", "'scripts/qa/**'", "'scripts/rigkit/**'", "'scripts/texture-viewer/**'"]) {
+  for (const bundled of ['docs/ASSETS_LICENSE.md', 'docs/workshop', 'docs/qq-group.png', 'docs/nano-banana.svg', "'tests/**'", "'scripts/qa/**'", "'scripts/rigkit/**'", "'scripts/texture-viewer/**'"]) {
     assert.ok(!deploy.includes(bundled), `deploy.yml paths-ignore must not exclude ${bundled}`);
   }
 });

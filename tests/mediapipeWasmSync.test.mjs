@@ -73,7 +73,7 @@ test('tracked public/mediapipe/wasm matches non-module @mediapipe/tasks-vision r
   const srcDir = join(REPO_ROOT, 'node_modules', '@mediapipe', 'tasks-vision', 'wasm');
   const dstDir = join(REPO_ROOT, 'public', 'mediapipe', 'wasm');
   if (!existsSync(dstDir) || !existsSync(srcDir)) {
-    t.skip('public/mediapipe/wasm or @mediapipe/tasks-vision is absent (e.g. single-pack source ZIP)');
+    t.skip('public/mediapipe/wasm or @mediapipe/tasks-vision is absent (e.g. single-pack build)');
     return;
   }
 

@@ -28,9 +28,8 @@ test('public/_headers satisfies Cloudflare merge-semantics invariants', () => {
   const rigHeaders = resolveCloudflareHeaders(rules, '/model/rig.json');
   assert.equal(rigHeaders.get('cache-control'), undefined);
 
-  const zipHeaders = resolveCloudflareHeaders(rules, '/downloads/langcore-source.zip');
-  assert.equal(zipHeaders.get('cache-control')?.length, 1);
-  assert.doesNotMatch(zipHeaders.get('cache-control')[0], /\bimmutable\b/i);
+  const licenseHeaders = resolveCloudflareHeaders(rules, '/LICENSE.txt');
+  assert.equal(licenseHeaders.get('cache-control'), undefined);
 });
 
 test('Cloudflare path matcher handles * splats and :param segments accurately', () => {

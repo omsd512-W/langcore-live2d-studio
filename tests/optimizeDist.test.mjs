@@ -382,7 +382,7 @@ test('optimizeDist end-to-end pipeline with deterministic mock libwebp enforces 
     writeFileEnsureDir(path.join(distDir, 'model', 'parts', 'already.webp'), Buffer.from('FAKEWEBP'));
     writeFileEnsureDir(path.join(distDir, 'characters', 'alpha', 'parts', 'eye.png'), charPng);
     writeFileEnsureDir(path.join(distDir, '_headers'), fs.readFileSync(PUBLIC_HEADERS_PATH, 'utf8'));
-    writeFileEnsureDir(path.join(distDir, 'downloads', 'langcore-source.zip'), Buffer.from('ZIP_BYTES_IMMUTABLE'));
+    writeFileEnsureDir(path.join(distDir, 'downloads', 'sample-export.zip'), Buffer.from('ZIP_BYTES_IMMUTABLE'));
     writeFileEnsureDir(path.join(distDir, 'downloads', 'README.txt'), 'README immutable\n');
     // Put a decoy rig.json inside downloads/ to prove downloads/** is never scanned or touched.
     writeFileEnsureDir(
@@ -665,7 +665,7 @@ test(
       writeFileEnsureDir(path.join(distDir, 'model', 'parts', 'rgba_exact.png'), rgbaWithAllowed);
       writeFileEnsureDir(path.join(distDir, 'model', 'parts', 'rgb_opaque.png'), rgbPng);
       writeFileEnsureDir(path.join(distDir, '_headers'), fs.readFileSync(PUBLIC_HEADERS_PATH, 'utf8'));
-      writeFileEnsureDir(path.join(distDir, 'downloads', 'langcore-source.zip'), Buffer.from('REAL_ZIP'));
+      writeFileEnsureDir(path.join(distDir, 'downloads', 'sample-export.zip'), Buffer.from('REAL_ZIP'));
       writeFileEnsureDir(
         path.join(distDir, 'model', 'rig.json'),
         JSON.stringify(

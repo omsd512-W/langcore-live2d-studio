@@ -1,10 +1,6 @@
 /**
  * Advisory performance budget thresholds and per-pack baseline measurements.
  *
- * Kept as ESM under `scripts/` (rather than `config/*.json`) so the
- * single-character downloadable source archive (`config/sourceArchive.ts`)
- * automatically includes it alongside `scripts/check-perf-budget.mjs`.
- *
  * Baseline values captured across all 31 character packs (30 from
  * origin/main@ab483ce plus xiaoxiao) using mipmapped RGBA VRAM = round(sum(width * height * 4 * 4 / 3)).
  */

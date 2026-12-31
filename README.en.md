@@ -42,7 +42,7 @@ One character sheet, 47 layers. Turn on your camera and watch LangCore follow yo
 
 [Desktop GIF](./docs/studio-desktop.gif) · [Mobile GIF](./docs/studio-mobile.gif)
 
-**[LangCore source ZIP](https://langcore-live2d-studio.togetherconsider.workers.dev/?download=source)**　·　[Download in mainland China](https://live2d.misakamikoto.tech/?download=source)　·　[Asset terms](https://langcore-live2d-studio.togetherconsider.workers.dev/downloads/README.txt)
+**[Embedded build and source](docs/EMBEDDED.md)**
 
 <a name="langcore-character-sheet"></a>
 

@@ -336,9 +336,6 @@ export interface TranslationDict {
   onlineCount: string;
   xPostTooltip: string;
   biliTooltip: string;
-  sourceZip: string;
-  sourceReadme: string;
-  sourceZipHint: string;
   qqSupportTitle: string;
   qqGuide: string;
   qqJoin: string;
@@ -730,9 +727,6 @@ const ZH_CN: TranslationDict = {
   onlineCount: '{n} 人在线',
   xPostTooltip: '前往 X (Twitter) 查看讨论',
   biliTooltip: '前往 Bilibili 观看演示视频',
-  sourceZip: '源码',
-  sourceReadme: '源码说明（纯文本）· 语核酱素材须署名，禁止商用',
-  sourceZipHint: '下载源码 ZIP，仅含语核酱。角色素材须署名，禁止商用',
   qqSupportTitle: '加入 QQ 交流群',
   qqGuide: '用 QQ 扫码或点击下方按钮加群。打不开时，复制群号，在 QQ 里搜索群聊。',
   qqJoin: '打开 QQ 加群',
@@ -1211,9 +1205,6 @@ const ZH_TW: TranslationDict = {
   onlineCount: '{n} 人在線',
   xPostTooltip: '前往 X (Twitter) 查看討論',
   biliTooltip: '前往 Bilibili 觀看演示影片',
-  sourceZip: '原始碼',
-  sourceReadme: '原始碼說明（純文字）· 語核醬素材須署名，禁止商用',
-  sourceZipHint: '下載原始碼 ZIP，僅含語核醬。角色素材須署名，禁止商用',
   qqSupportTitle: '加入 QQ 交流群',
   qqGuide: '用 QQ 掃碼或點擊下方按鈕加群。無法開啟時，複製群號，在 QQ 搜尋群組。',
   qqJoin: '開啟 QQ 加群',
@@ -1692,9 +1683,6 @@ const EN: TranslationDict = {
   onlineCount: '{n} online',
   xPostTooltip: 'View post on X (Twitter)',
   biliTooltip: 'Watch the demo on Bilibili',
-  sourceZip: 'Source',
-  sourceReadme: 'Source README (text) · LangCore assets require credit and are non-commercial only',
-  sourceZipHint: 'Download source ZIP · LangCore only · Credit required, non-commercial assets',
   qqSupportTitle: 'Join the QQ group',
   qqGuide: 'Scan with QQ or open the invite. If it doesn’t open, copy the number and search for the group in QQ.',
   qqJoin: 'Open invite in QQ',
@@ -2173,9 +2161,6 @@ const JA: TranslationDict = {
   onlineCount: '{n} 人オンライン',
   xPostTooltip: 'X (Twitter) で投稿を見る',
   biliTooltip: 'Bilibili でデモ動画を見る',
-  sourceZip: 'ソース',
-  sourceReadme: 'ソースの説明（テキスト）· 語核ちゃんの素材は要クレジット・商用利用禁止',
-  sourceZipHint: 'ソース ZIP（語核ちゃんのみ）素材は要クレジット・商用利用禁止',
   qqSupportTitle: 'QQ グループに参加',
   qqGuide: 'QQ でコードを読み取るか、招待を開いてください。開けない場合は番号をコピーして QQ でグループを検索できます。',
   qqJoin: 'QQ で招待を開く',
@@ -2654,9 +2639,6 @@ const KO: TranslationDict = {
   onlineCount: '{n}명 접속 중',
   xPostTooltip: 'X (Twitter) 게시물 보기',
   biliTooltip: 'Bilibili에서 데모 영상 보기',
-  sourceZip: '소스',
-  sourceReadme: '소스 안내 (텍스트) · 랑코어 소재 출처 표기 필수, 상업적 이용 금지',
-  sourceZipHint: '소스 ZIP 다운로드 (랑코어만 포함) · 캐릭터 소재는 출처 표기 필수, 상업적 이용 금지',
   qqSupportTitle: 'QQ 그룹 참여',
   qqGuide: 'QQ에서 코드를 스캔하거나 초대를 여세요. 열리지 않으면 번호를 복사해 QQ에서 그룹을 검색하세요.',
   qqJoin: 'QQ에서 초대 열기',

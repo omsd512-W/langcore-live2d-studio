@@ -103,7 +103,7 @@ test('healthy pack passes with zero errors and zero warnings', () => {
   });
 });
 
-test('single-character source ZIP layout without public/characters/ passes gracefully', () => {
+test('single-character build layout without public/characters/ passes gracefully', () => {
   withTempFixture((rootDir) => {
     addPack(rootDir, 'langcore', {
       assetBase: './model',

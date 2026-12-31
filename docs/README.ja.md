@@ -42,7 +42,7 @@
 
 [PC 版 GIF](./studio-desktop.gif) · [モバイル版 GIF](./studio-mobile.gif)
 
-**[語核ちゃんのソース ZIP](https://langcore-live2d-studio.togetherconsider.workers.dev/?download=source)**　·　[中国本土向けダウンロード](https://live2d.misakamikoto.tech/?download=source)　·　[素材の利用条件](https://langcore-live2d-studio.togetherconsider.workers.dev/downloads/README.txt)
+**[埋め込み版のソースとビルド](EMBEDDED.md)**
 
 <a name="langcore-キャラクター設定画"></a>
 <p align="center">

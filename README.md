@@ -42,7 +42,7 @@
 
 [桌面端 GIF](./docs/studio-desktop.gif) · [移动端 GIF](./docs/studio-mobile.gif)
 
-**[语核酱源码 ZIP](https://langcore-live2d-studio.togetherconsider.workers.dev/?download=source)**　·　[国内下载](https://live2d.misakamikoto.tech/?download=source)　·　[素材使用说明](https://langcore-live2d-studio.togetherconsider.workers.dev/downloads/README.txt)
+**[嵌入版源码和构建说明](docs/EMBEDDED.md)**
 
 <p align="center">
 <a href="./docs/langcore-design.jpg"><img src="./docs/previews/langcore-design.webp" width="40.11%" alt="LangCore"></a>

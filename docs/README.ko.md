@@ -42,7 +42,7 @@
 
 [데스크톱 GIF](./studio-desktop.gif) · [모바일 GIF](./studio-mobile.gif)
 
-**[어핵짱 소스 ZIP](https://langcore-live2d-studio.togetherconsider.workers.dev/?download=source)**　·　[중국 본토 다운로드](https://live2d.misakamikoto.tech/?download=source)　·　[소재 이용 조건](https://langcore-live2d-studio.togetherconsider.workers.dev/downloads/README.txt)
+**[임베디드 버전 소스 및 빌드](EMBEDDED.md)**
 
 <p align="center">
 <a name="langcore-캐릭터-설정화"></a>

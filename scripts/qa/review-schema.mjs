@@ -1,5 +1,4 @@
 // JSON schema of the reviewer's verdict (review-motion.mjs writes it as schema.json into each review bundle).
-// Kept as .mjs because the source ZIP only ships code files from scripts/.
 export function buildReviewSchema(partIds = null) {
   const uniqueIds = Array.isArray(partIds)
     ? [...new Set(partIds.filter((id) => typeof id === 'string' && id.trim().length > 0))]
