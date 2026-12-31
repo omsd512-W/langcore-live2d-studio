@@ -107,11 +107,12 @@ export function stepCursorGazeInto(
   },
   eyeSmooth: Point2D,
   headSmooth: Point2D,
-  dt: number
+  dt: number,
+  bodySmooth?: Point2D
 ): void {
   const targets = computeCursorGazeTargets(input);
-  stepCursorGaze(eyeSmooth, headSmooth, targets, dt);
-  applyCursorGazeParams(working, eyeSmooth, headSmooth);
+  stepCursorGaze(eyeSmooth, headSmooth, targets, dt, bodySmooth);
+  applyCursorGazeParams(working, eyeSmooth, headSmooth, bodySmooth);
 }
 
 export interface ManualMouthValues {

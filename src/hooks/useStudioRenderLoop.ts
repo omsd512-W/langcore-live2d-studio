@@ -10,6 +10,7 @@ export interface StudioLoopScratch {
   readonly workingParams: ParamValues;
   readonly cursorSmooth: Point2D;
   readonly cursorEyeSmooth: Point2D;
+  readonly cursorBodySmooth: Point2D;
 }
 
 export interface UseStudioRenderLoopOptions {
@@ -57,6 +58,7 @@ export function useStudioRenderLoop(options: UseStudioRenderLoopOptions): void {
       workingParams: createDefaultParams(),
       cursorSmooth: { x: 0, y: 0 },
       cursorEyeSmooth: { x: 0, y: 0 },
+      cursorBodySmooth: { x: 0, y: 0 },
     };
   }
 

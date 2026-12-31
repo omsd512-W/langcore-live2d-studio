@@ -25,5 +25,7 @@ reply acknowledges each frame. Send "dispose" before closing. See example.html.
 - LangCore Live2D Studio, https://github.com/Misakago/langcore-live2d-studio
   at 5c218e4122683b6711a3696644a0f59477ba550a. studio.ts includes the
   motion and expression functions used here. worker.js adapts the stage loop
-  and semantic state blending for message input. Modified on 2026-12-30.
+  and semantic state blending for message input. Adapted on 2026-12-30.
+  On 2027-01-01 (Beijing time), cursor tracking was updated to turn the head
+  and shoulders toward the pointer, with the eyes leading and shoulders following.
 - The worker does not bundle Studio artwork, audio, editor or example models.

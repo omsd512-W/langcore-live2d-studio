@@ -660,7 +660,8 @@ export function useMainStageRenderLoop(opts: UseMainStageRenderLoopOptions): voi
           },
           sharedScratch.cursorEyeSmooth,
           sharedScratch.cursorSmooth,
-          dt
+          dt,
+          sharedScratch.cursorBodySmooth
         );
       } else if (mode === 'gyro' && gyroTrackerRef.current.isRunning()) {
         const gyroSample = gyroTrackerRef.current.step(

@@ -1427,7 +1427,8 @@ export function PetApp() {
             gazeInput,
             scratch.cursorEyeSmooth,
             scratch.cursorSmooth,
-            dt
+            dt,
+            scratch.cursorBodySmooth
           );
         }
       }

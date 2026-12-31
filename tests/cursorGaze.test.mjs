@@ -6,6 +6,8 @@ import {
   normalizeCursorTarget,
   stepCursorGaze,
 } from '../src/engine/cursorGaze.ts';
+import { stepCursorGazeInto } from '../src/hooks/renderLoopCore.ts';
+import { stepCursorGazeInto as stepPlayer } from '../portrait-player/studio.ts';
 import { createDefaultParams } from '../src/types/live2d.ts';
 
 test('demo cursor clamps pixel coordinates and centers only invalid axes', () => {
@@ -58,6 +60,7 @@ test('computeCursorGazeTargets centers cleanly when pointer is on eye midpoint',
 test('stepCursorGaze and applyCursorGazeParams hold head/body steady at neutral in eyesOnly mode', () => {
   const eyeSmooth = { x: 0, y: 0 };
   const headSmooth = { x: 0.8, y: -0.6 };
+  const bodySmooth = { x: 0.8, y: -0.6 };
 
   for (let i = 0; i < 60; i++) {
     const targets = computeCursorGazeTargets({
@@ -66,11 +69,11 @@ test('stepCursorGaze and applyCursorGazeParams hold head/body steady at neutral 
       eyeAnchor: null,
       eyesOnly: true,
     });
-    stepCursorGaze(eyeSmooth, headSmooth, targets, 1 / 30);
+    stepCursorGaze(eyeSmooth, headSmooth, targets, 1 / 30, bodySmooth);
   }
 
   const working = createDefaultParams();
-  applyCursorGazeParams(working, eyeSmooth, headSmooth);
+  applyCursorGazeParams(working, eyeSmooth, headSmooth, bodySmooth);
 
   assert.ok(working.ParamEyeBallX > 0.85);
   assert.ok(working.ParamEyeBallY > 0.44);
@@ -78,6 +81,8 @@ test('stepCursorGaze and applyCursorGazeParams hold head/body steady at neutral 
   assert.equal(working.ParamAngleY, 0);
   assert.equal(working.ParamAngleZ, 0);
   assert.equal(working.ParamBodyAngleX, 0);
+  assert.equal(working.ParamBodyAngleY, 0);
+  assert.equal(working.ParamBodyAngleZ, 0);
   assert.equal(working.ParamArmL, 0);
   assert.equal(working.ParamArmR, 0);
 });
@@ -86,7 +91,7 @@ test('applyCursorGazeParams preserves base head/body pose when eyesOnly and clam
   const basePose = createDefaultParams();
   basePose.ParamAngleX = 18;
   basePose.ParamAngleY = -10;
-  basePose.ParamBodyAngleX = 10;
+  basePose.ParamBodyAngleX = 11;
 
   // In eyesOnly mode (headSmooth settled at 0), expression/manual head & body poses stay intact.
   const eyesOnlyFrame = { ...basePose };
@@ -95,7 +100,7 @@ test('applyCursorGazeParams preserves base head/body pose when eyesOnly and clam
   assert.ok(Math.abs(eyesOnlyFrame.ParamEyeBallY - -0.46) < 1e-6);
   assert.equal(eyesOnlyFrame.ParamAngleX, 18);
   assert.equal(eyesOnlyFrame.ParamAngleY, -10);
-  assert.equal(eyesOnlyFrame.ParamBodyAngleX, 10);
+  assert.equal(eyesOnlyFrame.ParamBodyAngleX, 11);
 
   // In full follow mode, cursor offsets compose additively onto base pose and clamp within safe bounds.
   const followFrame = { ...basePose };
@@ -103,4 +108,43 @@ test('applyCursorGazeParams preserves base head/body pose when eyesOnly and clam
   assert.equal(followFrame.ParamAngleX, 30);
   assert.ok(Math.abs(followFrame.ParamAngleY - (-10 + -0.9 * 16)) < 1e-6);
   assert.equal(followFrame.ParamBodyAngleX, 15);
+});
+
+test('a horizontal target leads with the eyes and turns head and shoulders toward the same side', () => {
+  for (const sign of [-1, 1]) {
+    for (const hz of [30, 60, 144]) {
+      const eye = { x: 0, y: 0 }, head = { ...eye }, body = { ...eye };
+      const input = { cursorTarget: { x: sign, y: 0 }, pointerClient: null, eyeAnchor: null, eyesOnly: false };
+      let pose;
+      for (let i = 0; i < hz / 2; i++) {
+        pose = createDefaultParams();
+        stepCursorGazeInto(pose, input, eye, head, 1 / hz, body);
+        assert.ok(sign * eye.x > sign * head.x && sign * head.x > sign * body.x && sign * body.x > 0);
+        assert.ok(sign * pose.ParamAngleX > sign * pose.ParamBodyAngleX && sign * pose.ParamBodyAngleX > 0);
+        assert.ok(sign * pose.ParamAngleZ > 0 && sign * pose.ParamAngleZ < 2);
+        assert.ok(sign * pose.ParamBodyAngleZ > 0 && sign * pose.ParamBodyAngleZ < 0.5);
+        assert.equal(pose.ParamArmL, -pose.ParamArmR);
+      }
+      assert.ok(Math.abs(sign * pose.ParamAngleX - 22 * (1 - Math.exp(-6.8 * 0.5))) < 1e-9);
+      assert.ok(Math.abs(sign * pose.ParamBodyAngleX - 6 * (1 - Math.exp(-4.5 * 0.5))) < 1e-9);
+    }
+  }
+});
+
+test('Studio and the standalone player match on pointer reversals, release and eyes-only tracking', () => {
+  function run(step) {
+    const eye = { x: 0, y: 0 }, head = { ...eye }, body = { ...eye };
+    const eyeAnchor = { x: 0, y: 0, radiusX: 180, radiusY: 210 };
+    return Array.from({ length: 180 }, (_, i) => {
+      const pose = createDefaultParams();
+      const pointerClient = i < 90 ? { x: 430 * Math.cos(i / 8), y: 240 * Math.sin(i / 11) } : null;
+      step(pose, { cursorTarget: { x: 0, y: 0 }, pointerClient, eyeAnchor, eyesOnly: i >= 75 },
+        eye, head, 1 / 60, body);
+      return pose;
+    });
+  }
+  const frames = run(stepCursorGazeInto);
+  assert.deepEqual(run(stepPlayer), frames);
+  assert.equal(frames.at(-1).ParamBodyAngleX, 0);
+  assert.equal(frames.at(-1).ParamAngleX, 0);
 });

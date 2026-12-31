@@ -9,7 +9,8 @@ import {
 
 let renderer, surface, physics, view, presets, parts, active, previous, last, stateStart
 let rest = createDefaultParams(), smooth = {}, held = null, fade = 0
-const eye = { x: 0, y: 0 }, head = { x: 0, y: 0 }, center = { x: 0, y: 0 }
+const eye = { x: 0, y: 0 }, head = { x: 0, y: 0 }, body = { x: 0, y: 0 }
+const center = { x: 0, y: 0 }
 const stop = new AbortController()
 const rect = { left: 0, top: 0, width: 1, height: 1 }
 const notify = type => self.postMessage({ type })
@@ -120,7 +121,7 @@ function draw({ now, width, height, dpr, mode, pointer, motion, params }) {
     const face = pointer && renderer.faceClientPoint()
     const anchor = face && { ...face, radiusX: Math.max(120, width * .45), radiusY: Math.max(120, height * .45) }
     stepCursorGazeInto(pose, { cursorTarget: center, pointerClient: pointer,
-      eyeAnchor: anchor, eyesOnly: false }, eye, head, dt)
+      eyeAnchor: anchor, eyesOnly: false }, eye, head, dt, body)
   }
   drive(pose, motion, now, dt)
   const finalParams = physics.update(dt, pose, DEFAULT_PHYSICS_CONFIG, true)

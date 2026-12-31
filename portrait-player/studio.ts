@@ -97,12 +97,13 @@ export function computeCursorGazeTargets(input: {
   return { eyeTargetX, eyeTargetY, headTargetX, headTargetY };
 }
 
-/** Smoothly advance eye and head/body cursor states with decoupled time constants. */
+/** Let the eyes lead, then the head, then the shoulders, independently of frame rate. */
 export function stepCursorGaze(
   eyeSmooth: Point2D,
   headSmooth: Point2D,
   targets: CursorGazeTargets,
-  dt: number
+  dt: number,
+  bodySmooth?: Point2D
 ): void {
   const safeDt = Number.isFinite(dt) ? Math.max(0, dt) : 0;
   const eyeAlpha = 1 - Math.exp(-15.5 * safeDt);
@@ -119,13 +120,19 @@ export function stepCursorGaze(
   eyeSmooth.y = lerp(ey, tey, eyeAlpha);
   headSmooth.x = lerp(hx, thx, headAlpha);
   headSmooth.y = lerp(hy, thy, headAlpha);
+  if (bodySmooth) {
+    const bodyAlpha = 1 - Math.exp(-4.5 * safeDt);
+    bodySmooth.x = lerp(Number.isFinite(bodySmooth.x) ? bodySmooth.x : 0, thx, bodyAlpha);
+    bodySmooth.y = lerp(Number.isFinite(bodySmooth.y) ? bodySmooth.y : 0, thy, bodyAlpha);
+  }
 }
 
 /** Apply smoothed eye and head/body cursor gaze offsets onto a working parameter frame. */
 export function applyCursorGazeParams(
   working: ParamValues,
   eyeSmooth: Point2D,
-  headSmooth: Point2D
+  headSmooth: Point2D,
+  bodySmooth: Point2D = headSmooth
 ): void {
   const ex = Number.isFinite(eyeSmooth.x) ? eyeSmooth.x : 0;
   const ey = Number.isFinite(eyeSmooth.y) ? eyeSmooth.y : 0;
@@ -137,12 +144,17 @@ export function applyCursorGazeParams(
   if (Math.abs(hx) > 0.0005 || Math.abs(hy) > 0.0005) {
     working.ParamAngleX = clamp(working.ParamAngleX + hx * 22, -30, 30);
     working.ParamAngleY = clamp(working.ParamAngleY + hy * 16, -30, 30);
-    working.ParamAngleZ = clamp(working.ParamAngleZ + hx * -6.5, -30, 30);
-    working.ParamBodyAngleX = clamp(working.ParamBodyAngleX + hx * 8.5, -15, 15);
-    working.ParamBodyAngleY = clamp(working.ParamBodyAngleY + hy * 4.0, -10, 10);
-    working.ParamBodyAngleZ = clamp(working.ParamBodyAngleZ + hx * -4.8, -12, 12);
-    working.ParamArmL = clamp(working.ParamArmL - hx * 0.12 + hy * 0.06, -1, 1);
-    working.ParamArmR = clamp(working.ParamArmR + hx * 0.12 + hy * 0.06, -1, 1);
+    working.ParamAngleZ = clamp(working.ParamAngleZ + hx * 1.2, -30, 30);
+  }
+  const bx = Number.isFinite(bodySmooth.x) ? bodySmooth.x : 0;
+  const by = Number.isFinite(bodySmooth.y) ? bodySmooth.y : 0;
+  if (Math.abs(bx) > 0.0005 || Math.abs(by) > 0.0005) {
+    working.ParamBodyAngleX = clamp(working.ParamBodyAngleX + bx * 6, -15, 15);
+    working.ParamBodyAngleY = clamp(working.ParamBodyAngleY + by * 4, -10, 10);
+    // The torso pivots far below the neck. Even a small counter-roll pulls the face off target.
+    working.ParamBodyAngleZ = clamp(working.ParamBodyAngleZ + bx * 0.35, -12, 12);
+    working.ParamArmL = clamp(working.ParamArmL - bx * 0.12 + by * 0.06, -1, 1);
+    working.ParamArmR = clamp(working.ParamArmR + bx * 0.12 + by * 0.06, -1, 1);
   }
 }
 
@@ -235,11 +247,12 @@ export function stepCursorGazeInto(
   },
   eyeSmooth: Point2D,
   headSmooth: Point2D,
-  dt: number
+  dt: number,
+  bodySmooth?: Point2D
 ): void {
   const targets = computeCursorGazeTargets(input);
-  stepCursorGaze(eyeSmooth, headSmooth, targets, dt);
-  applyCursorGazeParams(working, eyeSmooth, headSmooth);
+  stepCursorGaze(eyeSmooth, headSmooth, targets, dt, bodySmooth);
+  applyCursorGazeParams(working, eyeSmooth, headSmooth, bodySmooth);
 }
 
 export function sampleSemanticStateMotion(

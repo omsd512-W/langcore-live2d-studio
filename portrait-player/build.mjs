@@ -30,7 +30,7 @@ export async function compilePlayer() {
         input: resolve(root, 'worker.js'),
         output: {
           format: 'es', entryFileNames: 'portrait-[hash].js', chunkFileNames: 'portrait-[name]-[hash].js',
-          banner: '/*! AGPL-3.0-only · banana-live2d-player 0.18.0 and LangCore Studio contributors. Modified 2026-12-30 for OffscreenCanvas. No warranty. See accompanying player source. */',
+          banner: '/*! AGPL-3.0-only · banana-live2d-player 0.18.0 and LangCore Studio contributors. Modified for OffscreenCanvas on 2026-12-30 and cursor tracking on 2027-01-01 (Beijing time). No warranty. See accompanying player source. */',
           onlyExplicitManualChunks: true,
           manualChunks(id) {
             if (id.includes('/banana-live2d-player/dist/')) return id.endsWith('/index.js') ? 'renderer' : 'defaults'
