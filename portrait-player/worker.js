@@ -7,7 +7,7 @@ import {
   stepCursorGazeInto, stepExpressionTarget, sampleSemanticStateMotion
 } from './studio.ts'
 
-let renderer, surface, physics, view, presets, parts, active, previous, last, stateStart
+let renderer, surface, physics, rig, view, presets, parts, active, previous, last, stateStart
 let rest = createDefaultParams(), smooth = {}, held = null, fade = 0
 const eye = { x: 0, y: 0 }, head = { x: 0, y: 0 }, body = { x: 0, y: 0 }
 const center = { x: 0, y: 0 }
@@ -29,7 +29,7 @@ async function init({ canvas, model, view: frame }) {
   surface.addEventListener('webglcontextlost', fail)
   const url = new URL(model, self.location.href)
   const pack = await (await resource(url)).json()
-  const rig = parseRigManifest(pack.rig, pack.id)
+  rig = parseRigManifest(pack.rig, pack.id)
   parts = rig.parts.map(({ id, visible, opacity }) => ({ id, visible, opacity }))
   presets = new Map(listExpressionPresets(pack).map(p => [p.id, p]))
   view = { ...frame, showMeshWireframe: false, showPivots: false, showBounds: false,
@@ -102,8 +102,23 @@ function drive(pose, motion, now, dt) {
   }
 }
 
+// faceClientPoint() uses the last rendered camera. A pointer may arrive while
+// textures are still loading, before that camera has been set for the first time.
+function firstFacePoint(width, height) {
+  const modelAspect = rig.canvasWidth / rig.canvasHeight
+  const viewAspect = width / height
+  const sx = viewAspect > modelAspect ? modelAspect / viewAspect : 1
+  const sy = viewAspect > modelAspect ? 1 : viewAspect / modelAspect
+  const ex = (rig.eyeLCenter[0] + rig.eyeRCenter[0]) / 2
+  const ey = (rig.eyeLCenter[1] + rig.eyeRCenter[1]) / 2
+  const x = (ex / rig.canvasWidth * 2 - 1) * sx * view.zoom + view.panX
+  const y = -(ey / rig.canvasHeight * 2 - 1) * sy * view.zoom + view.panY
+  return { x: (x + 1) / 2 * width, y: (1 - y) / 2 * height }
+}
+
 function draw({ now, width, height, dpr, mode, pointer, motion, params }) {
-  const dt = last === undefined ? 1 / 60 : clampFrameDt(now, last)
+  const first = last === undefined
+  const dt = first ? 1 / 60 : clampFrameDt(now, last)
   last = now
   rect.width = surface.clientWidth = width
   rect.height = surface.clientHeight = height
@@ -118,7 +133,7 @@ function draw({ now, width, height, dpr, mode, pointer, motion, params }) {
   }
   if (mode === 'demo') applyDemoMotionParams(pose, now)
   if (mode === 'cursor') {
-    const face = pointer && renderer.faceClientPoint()
+    const face = pointer && (first ? firstFacePoint(width, height) : renderer.faceClientPoint())
     const anchor = face && { ...face, radiusX: Math.max(120, width * .45), radiusY: Math.max(120, height * .45) }
     stepCursorGazeInto(pose, { cursorTarget: center, pointerClient: pointer,
       eyeAnchor: anchor, eyesOnly: false }, eye, head, dt, body)
